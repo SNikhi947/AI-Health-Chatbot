@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthGuard AI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PDF LIBRARIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>HealthGuard</span>
+            </div>
+            
+            <div class="controls">
+                
+                <!-- RESTORED: The "Teal Box" Language Selector -->
+                <div class="language-box">
+                    <label> <i class="fa-solid fa-language"></i> Chat Language</label>
+                    <select id="appLang" class="styled-select">
+                        <option value="English">English</option>
+                        <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+                        <option value="Telugu">Telugu (తెలుగు)</option>
+                    </select>
+                </div>
+
+                <h3>Audio Settings</h3>
+                <div class="control-group">
+                    <label>Voice (TTS)</label>
+                    <select id="voiceSelect" class="styled-select">
+                        <option>Loading...</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Speed</label>
+                    <input type="range" id="rate" min="0.5" max="2" value="1" step="0.1" style="width:100%">
+                </div>
+
+                <button id="stopAllBtn" class="stop-main-btn">
+                    <i class="fa-solid fa-stop"></i> Stop Speaking
+                </button>
+
+                <!-- QUICK ACTIONS -->
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                <h3>Quick Actions</h3>
+                
+                <button onclick="findNearby('hospitals')" class="action-btn-sidebar">
+                    <i class="fa-solid fa-truck-medical"></i> Find Hospitals
+                </button>
+                <button onclick="findNearby('pharmacies')" class="action-btn-sidebar">
+                    <i class="fa-solid fa-prescription-bottle-medical"></i> Find Pharmacy
+                </button>
+
+                <!-- HEALTH TOOLS -->
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                <h3>Health Tools</h3>
+                <div class="tool-box">
+                    <label>BMI Calculator</label>
+                    <div class="input-row">
+                        <input type="number" id="bmiWeight" placeholder="Kg">
+                        <input type="number" id="bmiHeight" placeholder="Cm">
+                    </div>
+                    <button onclick="calculateBMI()" class="calc-btn">Calculate</button>
+                    <div id="bmiResult" class="bmi-result"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CHAT AREA -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h2>Dr. AI Assistant</h2>
+                    <span class="status-dot"></span> <small>Online</small>
+                </div>
+                <div class="header-actions">
+                    <button onclick="downloadPDF()" class="action-btn" title="Download Report">
+                        <i class="fa-solid fa-file-pdf"></i> Save Report
+                    </button>
+                    <button onclick="clearChat()" class="clear-btn" title="Clear Chat">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div id="chatWindow" class="chat-window">
+                <div class="message bot-message">
+                    <div class="avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="content-wrapper">
+                        <div class="bubble">
+                            👋 Hello! I’m HealthGuard AI, your personal health assistant.  
+I can support you with symptoms checking, wellness guidance, diet plans, and mental health care. How can I Help u ?
+                        </div>
+                        <div class="msg-controls">
+                            <button class="play-btn" onclick="speakText(this)"><i class="fa-solid fa-volume-high"></i> Listen</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="userInput" placeholder="Type here..." autocomplete="off">
+                <button id="micBtn" class="mic-btn" onclick="toggleRecording()" title="Speak"><i class="fa-solid fa-microphone"></i></button>
+                <button id="sendBtn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

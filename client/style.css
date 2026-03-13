@@ -1,0 +1,242 @@
+:root {
+    --primary: #009688; /* Teal */
+    --primary-dark: #00796b;
+    --bg-light: #f0f4f8;
+    --white: #ffffff;
+    --gray: #b0bec5;
+    --text-dark: #263238;
+    --user-bubble: #009688;
+    --bot-bubble: #ffffff;
+    --shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #e0f2f1;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-container {
+    width: 95%;
+    max-width: 1250px;
+    height: 90vh;
+    background: var(--white);
+    border-radius: 24px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    animation: fadeInPage 0.5s ease;
+}
+
+/* ================= SIDEBAR (RESTORED TO ORIGINAL) ================= */
+.sidebar {
+    width: 320px;
+    background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%);
+    padding: 1.5rem;
+    border-right: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    /* This fixes the cutoff issue by allowing scrolling */
+    overflow-y: auto; 
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+/* Logo Heartbeat Animation */
+.logo i { animation: beat 1.5s infinite; }
+
+.controls h3 {
+    font-size: 0.9rem; color: var(--text-dark); margin-bottom: 1rem;
+    text-transform: uppercase; letter-spacing: 1px;
+}
+
+.control-group { margin-bottom: 1.5rem; }
+.control-group label { display: block; margin-bottom: 5px; font-size: 0.85rem; color: #666; font-weight: 600; }
+
+/* The Special Teal Box for Language (From your Screenshot) */
+.language-box {
+    background: #e0f2f1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    margin-bottom: 20px;
+}
+.language-box label { color: var(--primary-dark); font-weight: bold; margin-bottom: 8px; }
+
+.styled-select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    background: white;
+    font-weight: 500;
+}
+
+/* Sidebar Buttons */
+.stop-main-btn {
+    width: 100%; padding: 10px; background: #e53935;
+    color: white; border: none; border-radius: 8px; cursor: pointer;
+    font-weight: 600; transition: 0.2s; box-shadow: 0 4px 6px rgba(229, 57, 53, 0.2);
+}
+.stop-main-btn:hover { background: #c62828; transform: translateY(-1px); }
+
+.action-btn-sidebar {
+    width: 100%; padding: 12px; background: white;
+    border: 1px solid #ddd; border-radius: 10px;
+    color: var(--primary); font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+    transition: 0.3s; font-size: 0.9rem; text-align: left;
+    margin-bottom: 10px;
+}
+.action-btn-sidebar:hover {
+    background: #e0f2f1; border-color: var(--primary);
+    transform: translateX(5px);
+}
+
+/* Tool Widget */
+.tool-box {
+    background: #f4f8f7; padding: 15px;
+    border-radius: 12px; border: 1px solid #b2dfdb;
+}
+.input-row { display: flex; gap: 10px; margin-bottom: 10px; }
+.input-row input {
+    width: 50%; padding: 8px; border: 1px solid #ddd;
+    border-radius: 6px; outline: none;
+}
+.calc-btn {
+    width: 100%; background: var(--primary); color: white;
+    border: none; padding: 8px; border-radius: 6px; cursor: pointer;
+}
+.bmi-result { margin-top: 10px; text-align: center; font-weight: bold; font-size: 0.9rem; }
+
+/* ================= CHAT AREA ================= */
+.chat-area {
+    flex: 1; display: flex; flex-direction: column;
+    background: #f8fbfd; height: 100%;
+}
+
+.chat-header {
+    padding: 1.5rem 2rem; background: var(--white);
+    border-bottom: 1px solid #eee; display: flex;
+    justify-content: space-between; align-items: center;
+}
+
+.header-info h2 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; color: var(--text-dark); margin:0; }
+.status-dot { display: inline-block; width: 8px; height: 8px; background: #4caf50; border-radius: 50%; margin-right: 5px; }
+
+.header-actions { display: flex; gap: 10px; }
+.action-btn {
+    padding: 8px 15px; background: white; border: 1px solid #ddd; border-radius: 8px;
+    color: var(--primary); font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.action-btn:hover { background: var(--primary); color: white; }
+
+.clear-btn { background: none; border: none; color: #999; cursor: pointer; font-size: 1.1rem; }
+
+/* --- MESSAGES --- */
+.chat-window {
+    flex: 1; padding: 2rem; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 1.5rem;
+}
+
+.message { display: flex; gap: 15px; max-width: 85%; align-items: flex-end; opacity: 0; animation: fadeUp 0.3s forwards; }
+.message.user-message { align-self: flex-end; flex-direction: row-reverse; }
+
+.avatar {
+    width: 40px; height: 40px; background: var(--bg-light); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary); box-shadow: var(--shadow); flex-shrink: 0;
+}
+
+.bubble {
+    padding: 1rem 1.5rem; border-radius: 18px;
+    font-size: 0.95rem; line-height: 1.6;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.bot-message .bubble { background: var(--white); color: var(--text-dark); border-bottom-left-radius: 2px; }
+.user-message .bubble { background: var(--user-bubble); color: white; border-bottom-right-radius: 2px; }
+
+.play-btn {
+    background: none; border: 1px solid #ddd; padding: 4px 12px;
+    border-radius: 20px; font-size: 0.75rem; color: #777;
+    cursor: pointer; display: flex; align-items: center; gap: 5px;
+    margin-top: 5px; width: fit-content;
+}
+.play-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* --- INPUT AREA --- */
+.input-area {
+    padding: 1.5rem 2rem; background: var(--white);
+    display: flex; gap: 1rem; align-items: center;
+}
+
+input[type="text"] {
+    flex: 1; padding: 1rem 1.5rem; border: 2px solid #eee;
+    border-radius: 50px; font-family: 'Inter', sans-serif;
+    outline: none; transition: 0.3s;
+}
+input[type="text"]:focus { border-color: var(--primary); }
+
+/* --- ANIMATED MICROPHONE (FIXED RED PULSE) --- */
+.mic-btn {
+    width: 50px; height: 50px; border-radius: 50%;
+    border: none; background: #f1f1f1; color: #555;
+    font-size: 1.1rem; cursor: pointer; transition: 0.2s;
+    display: flex; align-items: center; justify-content: center;
+}
+.mic-btn:hover { background: #e0e0e0; transform: scale(1.1); }
+
+/* THIS CLASS IS ADDED BY JS WHEN RECORDING */
+.mic-btn.listening {
+    background: #ff5252 !important; /* Force Red */
+    color: white !important;
+    animation: pulseRed 1.5s infinite;
+    box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.7);
+}
+
+@keyframes pulseRed {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(255, 82, 82, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 82, 82, 0); }
+}
+
+#sendBtn {
+    width: 50px; height: 50px; border-radius: 50%;
+    border: none; background: var(--primary); color: white;
+    cursor: pointer; transition: 0.2s;
+}
+#sendBtn:hover { transform: scale(1.05); background: var(--primary-dark); }
+
+/* --- THINKING DOTS ANIMATION --- */
+.typing-indicator {
+    display: flex; align-items: center; gap: 5px; padding: 5px;
+}
+.typing-indicator span {
+    width: 8px; height: 8px; background: var(--primary);
+    border-radius: 50%; display: inline-block;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.bubble strong { font-weight: 700; color: var(--primary-dark); }
